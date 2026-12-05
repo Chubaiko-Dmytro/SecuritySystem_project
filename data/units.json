@@ -1,0 +1,30 @@
+[
+  {
+    "$type": "guard",
+    "ExperienceYears": 5,
+    "IsOnBreak": false,
+    "Id": 1,
+    "Name": "\u041E\u043B\u0435\u043A\u0441\u0456\u0439"
+  },
+  {
+    "$type": "camera",
+    "MinVisibilityLimit": 5,
+    "HasNightVision": false,
+    "Id": 2,
+    "Name": "Cam-Gate"
+  },
+  {
+    "$type": "dog",
+    "FatiguePercent": 30,
+    "IsTrainedForNight": true,
+    "Id": 3,
+    "Name": "\u0420\u0435\u043A\u0441"
+  },
+  {
+    "$type": "guard",
+    "ExperienceYears": 5,
+    "IsOnBreak": true,
+    "Id": 4,
+    "Name": "\u0412\u0430\u043B\u0435\u0440\u0430"
+  }
+]

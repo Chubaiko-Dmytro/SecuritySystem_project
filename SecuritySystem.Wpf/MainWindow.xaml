@@ -1,0 +1,115 @@
+<Window x:Class="SecuritySystem.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Система моніторингу периметра (SecuritySystem)"
+        Height="720" Width="1050"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}">
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Рядок валідації / статусу -->
+            <RowDefinition Height="Auto"/> <!-- Форма введення / редагування -->
+            <RowDefinition Height="*"/>    <!-- Список юнітів DataGrid -->
+            <RowDefinition Height="210"/>  <!-- Симуляція датчика та результати -->
+        </Grid.RowDefinitions>
+
+        <!-- 1. Панель статусу та валідації -->
+        <Border Grid.Row="0" Background="White" CornerRadius="4" Padding="12,8" Margin="0,0,0,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+            <TextBlock Text="{Binding StatusMessage}" Foreground="{Binding StatusMessageColor}" FontWeight="SemiBold" FontSize="14"/>
+        </Border>
+
+        <!-- 2. Форма додавання та редагування -->
+        <Border Grid.Row="1" Background="White" CornerRadius="6" Padding="16" Margin="0,0,0,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0" Margin="0,0,0,10" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
+                        <TextBlock Text="Тип:" Margin="0,0,6,0"/>
+                        <ComboBox Width="120" Height="32" ItemsSource="{Binding UnitTypes}" SelectedItem="{Binding SelectedUnitType}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
+                        <TextBlock Text="ID:" Margin="0,0,6,0"/>
+                        <TextBox Width="70" Text="{Binding InputId, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
+                        <TextBlock Text="Назва:" Margin="0,0,6,0"/>
+                        <TextBox Width="150" Text="{Binding InputName, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,14,6">
+                        <TextBlock Text="Параметр (Досвід/Поріг/Втома):" Margin="0,0,6,0"/>
+                        <TextBox Width="70" Text="{Binding InputParam, UpdateSourceTrigger=PropertyChanged}"/>
+                    </StackPanel>
+
+                    <CheckBox Content="Прапорець (Перерва / ІЧ / Ніч)" IsChecked="{Binding InputFlag}" VerticalAlignment="Center" Margin="0,0,14,6"/>
+                </WrapPanel>
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal">
+                    <Button Content="Додати" Command="{Binding AddUnitCommand}" Margin="0,0,8,0" Background="#2E7D32"/>
+                    <Button Content="Оновити" Command="{Binding UpdateUnitCommand}" Margin="0,0,8,0" Background="#1976D2"/>
+                    <Button Content="Видалити" Command="{Binding DeleteUnitCommand}" Margin="0,0,8,0" Background="#C62828"/>
+                    <Button Content="Очистити форму" Command="{Binding ClearFormCommand}" Margin="0,0,24,0" Background="#616161"/>
+
+                    <!-- Пошук юніта за назвою -->
+                    <TextBox Width="160" Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,6,0"/>
+                    <Button Content="Знайти" Command="{Binding SearchCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 3. Таблиця списку юнітів -->
+        <Border Grid.Row="2" Background="White" CornerRadius="6" Padding="8" Margin="0,0,0,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+            <DataGrid ItemsSource="{Binding Units}" SelectedItem="{Binding SelectedUnit}"
+                      AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                      HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                    <DataGridTextColumn Header="Тип" Binding="{Binding UnitType}" Width="120"/>
+                    <DataGridTextColumn Header="Назва / Позивний" Binding="{Binding Name}" Width="180"/>
+                    <DataGridTextColumn Header="Поточний статус" Binding="{Binding StatusDescription}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- 4. Панель симуляції датчика -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="330"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="White" CornerRadius="6" Padding="14" Margin="0,0,12,0" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                <StackPanel>
+                    <TextBlock Text="Датчик периметра (Симуляція)" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <TextBlock Text="Оберіть сценарій:" Margin="0,0,0,4"/>
+                    <ComboBox ItemsSource="{Binding Scenarios}" SelectedItem="{Binding SelectedScenario}" Height="32" Margin="0,0,0,12"/>
+                    <Button Content="🚨 Запустити тривогу" Command="{Binding TriggerSensorCommand}" Background="#E65100" Height="40" FontSize="14"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="White" CornerRadius="6" Padding="8" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
+                <DataGrid ItemsSource="{Binding SimulationResults}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Юніт" Binding="{Binding UnitName}" Width="170"/>
+                        <DataGridTemplateColumn Header="Стан" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Status}" Foreground="{Binding StatusColor}" FontWeight="Bold"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Бал" Binding="{Binding Score}" Width="60"/>
+                        <DataGridTextColumn Header="Причина / Опис реакції" Binding="{Binding Reason}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
