@@ -12,7 +12,6 @@ public abstract class SecurityUnit : IEntity, IAlertable
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
 
-    // Зручні властивості для прив'язки в UI (WPF DataGrid)
     [JsonIgnore]
     public string UnitType => GetType().Name switch
     {

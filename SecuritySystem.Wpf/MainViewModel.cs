@@ -43,7 +43,6 @@ public partial class MainViewModel : ObservableObject
         _sensor = sensor;
         _logger = logger;
 
-        // Підписка на датчик руху
         _sensor.MotionDetected += async (_, ctx) => await HandleMotionDetectedAsync(ctx);
 
         _ = LoadUnitsAsync();

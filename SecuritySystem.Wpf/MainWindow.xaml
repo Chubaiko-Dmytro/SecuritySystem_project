@@ -8,18 +8,16 @@
 
     <Grid Margin="16">
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <!-- Рядок валідації / статусу -->
-            <RowDefinition Height="Auto"/> <!-- Форма введення / редагування -->
-            <RowDefinition Height="*"/>    <!-- Список юнітів DataGrid -->
-            <RowDefinition Height="210"/>  <!-- Симуляція датчика та результати -->
+            <RowDefinition Height="Auto"/> 
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>    
+            <RowDefinition Height="210"/>  
         </Grid.RowDefinitions>
 
-        <!-- 1. Панель статусу та валідації -->
         <Border Grid.Row="0" Background="White" CornerRadius="4" Padding="12,8" Margin="0,0,0,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
             <TextBlock Text="{Binding StatusMessage}" Foreground="{Binding StatusMessageColor}" FontWeight="SemiBold" FontSize="14"/>
         </Border>
 
-        <!-- 2. Форма додавання та редагування -->
         <Border Grid.Row="1" Background="White" CornerRadius="6" Padding="16" Margin="0,0,0,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
             <Grid>
                 <Grid.RowDefinitions>
@@ -57,14 +55,12 @@
                     <Button Content="Видалити" Command="{Binding DeleteUnitCommand}" Margin="0,0,8,0" Background="#C62828"/>
                     <Button Content="Очистити форму" Command="{Binding ClearFormCommand}" Margin="0,0,24,0" Background="#616161"/>
 
-                    <!-- Пошук юніта за назвою -->
                     <TextBox Width="160" Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,6,0"/>
-                    <Button Content="Знайти" Command="{Binding SearchCommand}"/>
+                    <Button Content="Знайти за іменем" Command="{Binding SearchCommand}"/>
                 </StackPanel>
             </Grid>
         </Border>
 
-        <!-- 3. Таблиця списку юнітів -->
         <Border Grid.Row="2" Background="White" CornerRadius="6" Padding="8" Margin="0,0,0,12" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
             <DataGrid ItemsSource="{Binding Units}" SelectedItem="{Binding SelectedUnit}"
                       AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
@@ -78,7 +74,6 @@
             </DataGrid>
         </Border>
 
-        <!-- 4. Панель симуляції датчика -->
         <Grid Grid.Row="3">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="330"/>

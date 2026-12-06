@@ -47,7 +47,6 @@ public class SimpleFileLogger : ILogger
             }
             catch
             {
-                // Запобігаємо збою додатка, якщо файл тимчасово зайнятий іншим процесом
             }
         }
     }
